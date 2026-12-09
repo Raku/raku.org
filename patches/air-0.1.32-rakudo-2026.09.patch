@@ -1,0 +1,37 @@
+diff --git a/lib/Air/Base.rakumod b/lib/Air/Base.rakumod
+index 8832424..9bd12c2 100644
+--- a/lib/Air/Base.rakumod
++++ b/lib/Air/Base.rakumod
+@@ -461,7 +461,7 @@ class Nav       does Component {
+     #| applies Style and Script for Hamburger reactive menu
+     method HTML {
+         nav [
+-            { ul li :class<logo>, $.logo } with $.logo;
++            $.logo.defined ?? (ul li :class<logo>, $.logo) !! Empty;
+ 
+             #regular menu
+             ul( :$!hx-target, :$!hx-swap, :class<nav-links>,
+@@ -470,9 +470,9 @@ class Nav       does Component {
+                 );
+ 
+             #hamburger menu (only show if Nav has items)
+-            { button( :class<hamburger>, :id<hamburger>, Safe.new: '&#9776;' ) } if ?@.items;
++            ?@.items ?? button( :class<hamburger>, :id<hamburger>, Safe.new: '&#9776;' ) !! Empty;
+ 
+-            { ul( :$!hx-target, :$!hx-swap, :class<menu>, :id<menu>, self.nav-items) } if ?@.items;
++            ?@.items ?? ul( :$!hx-target, :$!hx-swap, :class<menu>, :id<menu>, self.nav-items) !! Empty;
+         ]
+     }
+ 
+diff --git a/lib/Air/Component.rakumod b/lib/Air/Component.rakumod
+index 6301674..3012906 100644
+--- a/lib/Air/Component.rakumod
++++ b/lib/Air/Component.rakumod
+@@ -183,7 +183,7 @@ I<Those wishing for more are encouraged to consider writing their logic outside
+         self.style.HTML ~ (
+ 
+         nav [
+-            { ul li :class<logo>, :href</>, $.logo } with $.logo;
++            $.logo.defined ?? (ul li :class<logo>, :href</>, $.logo) !! Empty;
+ 
+             button( :class<hamburger>, :serial<hamburger>, safe '&#9776;' );
