@@ -57,6 +57,7 @@ sub tools-page(&basepage, $shadow) is export {
 
                      - [exercism/tree-sitter-raku](https://github.com/exercism/tree-sitter-raku)
                      - [rexylic/tree-sitter-raku](https://github.com/rexylic/tree-sitter-raku)
+                     - [acrion/tree-sitter-raku](https://github.com/acrion/tree-sitter-raku)
 
                     ### Linting, Formatting and Highlighting
 
