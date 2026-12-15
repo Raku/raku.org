@@ -52,6 +52,12 @@ sub tools-page(&basepage, $shadow) is export {
                     #### Geany
 
                      - [Geany](https://www.geany.org) is a popular flyweight Open Source IDE - now supports Raku.
+                     
+                    ### Tree-sitter
+
+                     - [exercism/tree-sitter-raku](https://github.com/exercism/tree-sitter-raku)
+                     - [rexylic/tree-sitter-raku](https://github.com/rexylic/tree-sitter-raku)
+                     - [acrion/tree-sitter-raku](https://github.com/acrion/tree-sitter-raku)
 
                     ### Linting, Formatting and Highlighting
 
